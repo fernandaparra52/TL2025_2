@@ -1,0 +1,51 @@
+package act4;
+
+import java_cup.runtime.*;
+import java.io.*;
+
+action code{:
+    public void report_error(String mensaje, Symbol token){
+        System.out.println("Error en la linea: "+token.left +
+                                ", columna:"+token.right +
+                                " -> mensaje "+mensaje);
+    }
+
+    public void report_fatal_error(String mensaje, Symbol token){
+        report_error(mensaje, token);
+        System.exit(1);
+    }
+:}
+
+/* LOS TERMINAL SON TODOS LOS TOKEN RECONOCIDOS EN EL LEXICO */
+
+/* palabras reservadas */
+terminal BYTE, SHORT, INT, LONG, FLOAT, DOUBLE, CHAR, BOOLEAN;
+/* operadores */
+terminal ASIGNACION;
+/* simbolos */
+terminal PUNTO_COMA, COMA;
+/* Expresiones regulares */
+terminal IDENTIFICADOR, VALOR_ENTERO;
+
+
+
+/*LOS NON TERMINAL SON PALABRAS DE REFERENCIA A LA GRAMATICA*/
+non terminal declaraciones, dec_var, dec_variables, tipo_dato, valor;
+
+/* REGLAS GRAMATICALES */
+start with declaraciones;
+
+declaraciones::= dec_variables
+                | dec_variables declaraciones
+                    ;
+dec_variables::= dec_var
+                | dec_variables COMA dec_var
+                ;  
+
+dec_var::= tipo_dato IDENTIFICADOR ASIGNACION valor PUNTO_COMA 
+        | tipo_dato IDENTIFICADOR PUNTO_COMA
+           ;
+
+tipo_dato::=BYTE | INT | LONG | FLOAT | DOUBLE | CHAR | BOOLEAN;
+
+valor::=VALOR_ENTERO;
